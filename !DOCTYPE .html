@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* pages */
+.page{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+}
+
+.active{
+    display:flex;
+}
+
+.box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    max-width:500px;
+}
+
+h1{
+    color:#ff3366;
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.yes{background:#28a745;color:white;}
+.no{background:#dc3545;color:white;}
+.next{background:#ff3366;color:white;}
+
+.message{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff3366;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+    <div class="box">
+        <h1>❤️ Always Be Happy ❤️</h1>
+        <p>You are special and deeply loved 💖</p>
+        <button class="next" onclick="go2()">Next Love ❤️</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+    <div class="box">
+        <h1>💍 Will You Marry Me?</h1>
+
+        <button class="yes" onclick="marryYes()">Yes ❤️</button>
+        <button class="no" onclick="marryNo()">No 😢</button>
+
+        <div id="m1" class="message"></div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="p3" class="page">
+    <div class="box">
+        <h1>❤️ Do You Love Aman?</h1>
+
+        <button class="yes" onclick="loveYes()">Yes ❤️</button>
+        <button class="no" onclick="loveNo()">No 😢</button>
+
+        <div id="m2" class="message"></div>
+    </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="p4" class="page">
+    <div class="box">
+        <h1>🎉 Forever Together 🎉</h1>
+        <p>You made me the happiest person ❤️</p>
+        <p>Love you forever 💖</p>
+    </div>
+</div>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(10+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},300);
+
+/* navigation */
+function go2(){
+    switchPage("p1","p2");
+}
+
+function marryYes(){
+    document.getElementById("m1").innerHTML=
+    "😍 Yay! I'm so happy!<br><br><button class='next' onclick='go3()'>Next ❤️</button>";
+}
+
+function marryNo(){
+    document.getElementById("m1").innerHTML="❌ Can't be accepted ❤️";
+}
+
+function go3(){
+    switchPage("p2","p3");
+}
+
+function loveYes(){
+    document.getElementById("m2").innerHTML=
+    "🥰 I love you too ❤️<br><br><button class='next' onclick='go4()'>Final Surprise 🎉</button>";
+}
+
+function loveNo(){
+    document.getElementById("m2").innerHTML="❌ Not accepted ❤️";
+}
+
+function go4(){
+    switchPage("p3","p4");
+}
+
+function switchPage(a,b){
+    document.getElementById(a).classList.remove("active");
+    document.getElementById(b).classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
